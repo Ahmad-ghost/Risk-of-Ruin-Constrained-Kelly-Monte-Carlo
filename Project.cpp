@@ -1,21 +1,24 @@
 #include<iostream>
+#include<cmath>
 #include<random>
 using namespace std;
 
 int main() {
 	double avgwinrate = 0;
-	double n = 0;
 	double intbalance;
 	cout << "Enter your balance$: ";
 	cin >> intbalance;
 	double balance;
 	double risk;
-	int w;
-	int l;
+	int w=0;
+	int l=0;
 	double avgbalance = 0;
 	int totalrounds = 0;
 	int pathlength;
 	int k=0;
+	double ror;
+	double bet;
+	double newkelly;
 
 	std::random_device rd;
 	std::mt19937 gen(rd());
@@ -26,12 +29,39 @@ int main() {
 	double ratio;
 	cout << "Enter Reward to Risk ratio: ";
 	cin >> ratio;
+	cout << "Input number of trades: ";
+	cin >> pathlength;
 
 	//Kelly Criterion
 	double kelly = winrate - ((1 - winrate) / ratio);
-	cout<<"Initial Kelly risk: " << kelly * 100 << "%" << endl;
-	cout << "Input number of trades: ";
-	cin >> pathlength;
+	cout<<"Full Kelly risk: " << kelly * 100 << "%" << endl;
+	
+	//Risk of Ruin
+	bet = kelly*intbalance;
+	bet = intbalance / bet;
+	//Updated the RoR for dynamic payoff ratio
+	//normalizing the RoR numerator between 0 and 1
+	double edge = (winrate * ratio) - (1 - winrate);
+	ror = pow((1 - edge) / (1+edge), bet);
+	cout <<"Risk of Ruin: "<< ror*100<<"%" << endl;
+
+	if (ror <= 0.05) {
+		newkelly = kelly;
+	}
+	else {
+		edge = (winrate * ratio) - (1.0 - winrate);
+		bet = (log(0.05) / log((1 - edge) / (1+edge)));
+		ror = pow ((1 - edge) / (1+edge), bet);
+	//	cout << ror << endl;
+		newkelly = (intbalance / bet);
+		newkelly = (newkelly / intbalance);
+		cout<<"Optimal kelly risk: " << newkelly*100 <<"%" << endl;
+		cout<<"Risk of Ruin: " << ror*100<<"%" << endl;
+	}
+
+
+
+
 
 
 		//	cout << "Input Risk: ";
@@ -40,14 +70,15 @@ int main() {
 			int w = 0;
 			int l = 0;
 			balance = intbalance;
-			risk = kelly * balance;
+			risk = newkelly * balance;
 			if (risk < 0) {
 				risk = 0;
 				cout << "Negative edge. Process terminated" << endl;
 				break;
 			}
-				// For Fixed risk:	risk would be calculated outiside the j loop;
+				// For dynamic risk:	risk would be calculated inside the j loop and adding a max loss threshold(otherwise the balance never reaches zero and results become asymptomatic);
 				for (int j = 1;j <= pathlength;j++) {
+				//	risk = newkelly * balance;
 					if (dist(gen)) {
 						w = w + 1;
 						balance = balance + risk * ratio;
@@ -57,7 +88,6 @@ int main() {
 						l = l + 1;
 						balance = balance - risk;
 					}
-					k = j;
 					if (balance < 0)
 						break;
 				}
@@ -65,14 +95,13 @@ int main() {
 					avgbalance = avgbalance + balance;
 				}
 				else {
-					balance = 0;
+					balance <= 0;
 					avgbalance = avgbalance + balance;
 				}
-				n = i;
 
 		}
-			avgbalance = (avgbalance / n);
-			cout << "Average balance: " << avgbalance;
+			avgbalance = (avgbalance / 10000);
+			cout << "Optimal Kelly Average ending balance: " << avgbalance;
 
 	return 0;
 }
