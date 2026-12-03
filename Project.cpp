@@ -56,7 +56,7 @@ int main() {
 		newkelly = (intbalance / bet);
 		newkelly = (newkelly / intbalance);
 		cout<<"Optimal kelly risk: " << newkelly*100 <<"%" << endl;
-		cout<<"Risk of Ruin: " << ror*100<<"%" << endl;
+		cout<<"New Risk of Ruin: " << ror*100<<"%" << endl;
 	}
 
 
@@ -101,7 +101,7 @@ int main() {
 
 		}
 			avgbalance = (avgbalance / 10000);
-			cout << "Optimal Kelly Average ending balance: " << avgbalance;
+			cout << "Optimal Kelly Based Average ending balance$: " << avgbalance;
 
 	return 0;
 }
