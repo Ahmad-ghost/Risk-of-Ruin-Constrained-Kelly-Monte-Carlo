@@ -38,7 +38,7 @@ I built this C++ simulator to observe how different risk profiles with the same 
 
 ## 💻 Current Features (v2.0 Baseline)
 
-* **Flexible Parameters:** Accepts starting capital, win rate (0-1), payoff ratio, and path length.
+* **Flexible Parameters:** Accepts starting capital, win rate (0-1),Desired Risk of Ruin, payoff ratio, and path length.
 * **Monte Carlo Engine:** Runs 10,000 independent trade paths using `std::bernoulli_distribution` and `std::mt19937`.
 * **Fixed Position Risk:** Calculates path risk based on the risk optimization parameters.
 * **Path Tracking:** Computes mean terminal balance across completed paths.

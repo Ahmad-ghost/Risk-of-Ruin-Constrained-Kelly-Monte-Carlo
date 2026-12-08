@@ -17,6 +17,9 @@ int main() {
 	int pathlength;
 	int k=0;
 	double ror;
+	double userror = 0;
+	cout << "Input Risk of Ruin (Input 0.05 for 5%): ";
+	cin >> userror;
 	double bet;
 	double newkelly;
 
@@ -34,7 +37,7 @@ int main() {
 
 	//Kelly Criterion
 	double kelly = winrate - ((1 - winrate) / ratio);
-	cout<<"Full Kelly risk: " << kelly * 100 << "%" << endl;
+	cout<<"Full Kelly risk: " << kelly * 100 << "%"<<'\n' << endl;
 	
 	//Risk of Ruin
 	bet = kelly*intbalance;
@@ -43,20 +46,21 @@ int main() {
 	//normalizing the RoR numerator between 0 and 1
 	double edge = (winrate * ratio) - (1 - winrate);
 	ror = pow((1 - edge) / (1+edge), bet);
-	cout <<"Risk of Ruin: "<< ror*100<<"%" << endl;
-
-	if (ror <= 0.05) {
+	cout <<"Risk of Ruin: "<< ror*100<<"%"<<'\n' << endl;
+	if (ror <= userror) {
 		newkelly = kelly;
+		cout << "Entered Risk of Ruin is contained within Full Kelly" << endl;
+		cout << endl;
 	}
 	else {
 		edge = (winrate * ratio) - (1.0 - winrate);
-		bet = (log(0.05) / log((1 - edge) / (1+edge)));
+		bet = (log(userror) / log((1 - edge) / (1+edge)));
 		ror = pow ((1 - edge) / (1+edge), bet);
 	//	cout << ror << endl;
 		newkelly = (intbalance / bet);
 		newkelly = (newkelly / intbalance);
-		cout<<"Optimal kelly risk: " << newkelly*100 <<"%" << endl;
-		cout<<"New Risk of Ruin: " << ror*100<<"%" << endl;
+		cout<<"Optimal kelly risk: " << newkelly*100 <<"%" <<'\n' << endl;
+		cout<<"New Risk of Ruin: " << ror*100<<"%"<<'\n' << endl;
 	}
 
 
@@ -101,7 +105,7 @@ int main() {
 
 		}
 			avgbalance = (avgbalance / 10000);
-			cout << "Optimal Kelly Based Average ending balance$: " << avgbalance;
+			cout << "Optimal Kelly Based Average ending balance$: " << avgbalance << endl;
 
 	return 0;
 }
